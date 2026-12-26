@@ -147,22 +147,7 @@ Then visit `http://localhost:8000/` in your browser.
 
 ---
 
-## 4. Health Check Probe Setup
-
-The application includes a lightweight zero-DB health check probe at `/ping.php` that responds with HTTP `200 OK` for deployment verification and uptime monitoring:
-
-```bash
-curl -i https://notes-management-system-beae.onrender.com/ping.php
-# or locally:
-curl -i http://localhost:8080/ping.php
-```
-
-> [!NOTE]
-> Background keep-alive polling daemons have been disabled to preserve Render free-tier instance hours (750h/month quota). Free web services safely spin down after 15 minutes of inactivity and wake up upon user request.
-
----
-
-## 5. Troubleshooting & Diagnostics
+## 4. Troubleshooting & Diagnostics
 
 | Issue | Cause | Solution |
 | :--- | :--- | :--- |

@@ -1,3 +1,0 @@
-# Block all web crawlers and search engine bots from crawling and indexing the site
-User-agent: *
-Disallow: /

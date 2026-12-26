@@ -8,8 +8,8 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-005C84?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![Status: Active](https://img.shields.io/badge/Status-Production_Ready-success?style=for-the-badge)](#)
+[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
+[![Status: Completed](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)](#)
 
 <p align="center">
   <strong>An enterprise-grade, web-based platform for organizing, storing, and distributing academic notes and documentation.</strong>
@@ -25,7 +25,9 @@
 
 ## Overview
 
-The **Notes Management System** is a full-featured web application engineered to facilitate centralized knowledge sharing for students, educators, and academic institutions. Powered by PHP 8.2 and MySQL, the system delivers secure role-based session management, multi-file attachment uploads, chronological revision tracking, and zero-DB health check monitoring.
+The **Notes Management System** is a full-featured web application engineered to facilitate centralized knowledge sharing for students, educators, and academic institutions. Powered by PHP 8.2 and MySQL, the system delivers secure role-based session management, multi-file attachment uploads, and chronological revision tracking.
+
+> **Project Status:** Completed — all planned features are implemented and no active feature development is ongoing.
 
 ---
 
@@ -35,7 +37,6 @@ The **Notes Management System** is a full-featured web application engineered to
 * **Document Management Engine:** Full CRUD (Create, Read, Update, Delete) capability for educational notes and course documentation.
 * **Multi-File Attachment Pipeline:** Support for up to 4 file attachments per document with dedicated replacement pipelines (`changefile1-4.php`).
 * **Public Knowledge Explorer:** Filterable and paginated directory allowing visitors to discover, review, and download open-access study materials.
-* **Lightweight Health Check Monitoring:** Zero-DB health check probe (`/ping.php`) verifying service availability without database overhead or instance-hour drain.
 * **Responsive Modern UI:** Built with Bootstrap 5 and customized SCSS, fully optimized across desktop, tablet, and mobile browsers.
 
 ---
@@ -68,7 +69,7 @@ The project's documentation has been modularized into specialized guides for dev
 | **[Contributing Guidelines](CONTRIBUTING.md)** | Developer workflows, coding standards, branch naming, and pull request procedures. |
 | **[Code of Conduct](CODE_OF_CONDUCT.md)** | Community pledge, behavioral expectations, and moderation enforcement guidelines. |
 | **[AI Agent Conventions](AGENTS.md)** | Operational directives, SEO preservation rules, and coding guardrails for AI agents. |
-| **[License (MIT)](LICENSE)** | Full open-source MIT License terms and copyright attribution. |
+| **[License (GPLv3)](LICENSE)** | Full open-source GNU General Public License v3.0 terms. |
 
 ---
 
@@ -96,7 +97,7 @@ The project's documentation has been modularized into specialized guides for dev
 
 ## License
 
-This project is licensed under the terms of the [MIT License](LICENSE).  
+This project is licensed under the terms of the [GNU General Public License v3.0 (GPLv3)](LICENSE).  
 Copyright (c) 2026 Purvesh Shinde.
 
 ---

@@ -7,11 +7,8 @@ RUN docker-php-ext-install pdo pdo_mysql mysqli
 # Copy all application files to the server's root directory
 COPY . /var/www/html/
 
-# Make entrypoint script executable
-RUN chmod +x /var/www/html/entrypoint.sh
-
-# Expose port 80 
+# Expose port 80
 EXPOSE 80
 
 # Launch Apache web server
-ENTRYPOINT ["/var/www/html/entrypoint.sh"]
+CMD ["apache2-foreground"]

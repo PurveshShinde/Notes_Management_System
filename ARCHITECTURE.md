@@ -6,7 +6,7 @@ This document details the architectural principles, component structure, data mo
 
 ## 1. High-Level Architecture
 
-The Notes Management System is architected as a modular, three-tier web application built on PHP 8.2 and MySQL/MariaDB, containerized via Docker and deployed with an automated background resilience daemon.
+The Notes Management System is architected as a modular, three-tier web application built on PHP 8.2 and MySQL/MariaDB, containerized via Docker.
 
 ```mermaid
 flowchart TD
@@ -16,7 +16,6 @@ flowchart TD
         PublicPages["Public Pages (index.php, notes.php)"]
         AuthPages["Auth Gateways (signin.php, signup.php)"]
         UserPortal["Authenticated Dashboard (user/*.php)"]
-        HealthEndpoint["Health Check Probe (/ping.php)"]
     end
 
     subgraph AppTier["Application Logic (PHP 8.2.35)"]
@@ -49,8 +48,7 @@ flowchart TD
 | **Frontend Framework** | Bootstrap | `5.0.0+` | Responsive grid layouts and modern UI components |
 | **Styling & Assets** | CSS / SCSS | Custom + SASS | Responsive styles, animations, and color schemes |
 | **Client Scripts** | JavaScript | ES6+ & jQuery | Dynamic UI interactions, modals, and client-side validation |
-| **Containerization** | Docker | Multi-stage ready | Standardized container builds with entrypoint automation |
-| **Health Monitoring** | Health Probe | PHP (`/ping.php`) | Zero-DB health check probe for uptime and deploy verification |
+| **Containerization** | Docker | Multi-stage ready | Standardized container builds using the default Apache entrypoint |
 
 ---
 
@@ -84,11 +82,8 @@ Notes Management System/
 │   ├── signup.php           # User registration and duplicate check validation
 │   └── forgot-password.php  # Credential recovery and password reset verification
 ├── Dockerfile               # Container build instructions with pinned PHP base
-├── entrypoint.sh            # Container init script (spawns daemon & Apache)
 ├── index.php                # Public landing page with featured features
 ├── notes.php                # Public searchable repository of educational notes
-├── ping.php                 # Zero-DB health check probe for uptime monitoring
-├── robots.txt               # Search engine crawler permissions and directives (Disallow: /)
 └── site.webmanifest         # PWA and mobile shortcut manifest configuration
 ```
 
@@ -183,29 +178,4 @@ To prevent file collision and malicious path traversal, note uploads adhere to t
    - File 3 $\rightarrow$ `user/folder3/`
    - File 4 $\rightarrow$ `user/folder4/`
 4. **Database Registration:** The obfuscated filename string is stored in the corresponding slot in `tblnotes`.
-
----
-
-## 6. Health Check Probe & Free Tier Quota Management
-
-Render free-tier hosting provides **750 free instance hours per month** across all web services in a workspace. Services automatically spin down after 15 minutes of inactivity to preserve this monthly quota.
-
-### Health Check Architecture
-
-The application exposes a zero-DB health check endpoint at `/ping.php`:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Monitor as Health Check / Deploy Probe
-    participant Server as Web Server (Apache)
-    participant Probe as Health Probe (/ping.php)
-
-    Monitor->>Probe: HTTP GET /ping.php
-    Probe->>Server: Instantaneous check (Zero DB connections opened)
-    Server-->>Monitor: HTTP 200 OK {"status":"healthy"}
-```
-
-* **Health Endpoint (`/ping.php`):** Returns an instantaneous `200 OK` JSON response without querying the database, conserving database connection limits and server memory.
-* **Quota Preservation:** Background keep-alive polling daemons have been decommissioned so the application spins down when inactive, preventing premature exhaustion of workspace instance hours.
 

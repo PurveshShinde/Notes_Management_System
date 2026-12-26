@@ -29,14 +29,11 @@ When interacting with or modifying this repository, AI agents must adhere to the
    - Maintain root-relative URLs for major entry points: `/`, `/notes.php`, `/user/signin.php`, `/user/signup.php`.
    - Never reference nonexistent `index.html` files in authentication forms or templates.
 
-4. **Zero-DB Health Check Integrity:**  
-   The health check probe at [ping.php](ping.php) must remain decoupled from the database. It exists solely to verify web server responsiveness and must never execute database queries or consume connection pool resources.
-
-5. **Docker Build Determinism:**  
+4. **Docker Build Determinism:**  
    Do not unpin or modify the base image tag in [Dockerfile](Dockerfile) (`FROM php:8.2.35-apache`). Pinning prevents breaking upstream shifts and guarantees reproducible deployments.
 
-6. **Search Engine De-Indexing Directives:**  
-   Search engine indexing is permanently disabled for this application. Ensure all public pages maintain `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` and that `robots.txt` disallows all crawlers. Do not reintroduce `sitemap.xml` or verification tags.
+5. **Search Engine De-Indexing Directives:**  
+   Search engine indexing is permanently disabled for this application. Ensure all public pages maintain `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">`. Do not reintroduce `sitemap.xml` or verification tags.
 
 ---
 
@@ -81,5 +78,4 @@ When modifying meta descriptions or social sharing cards:
 * **Lead Maintainer:** Purvesh Shinde
 * **Production URL:** `https://notes-management-system-beae.onrender.com/`
 * **Local Web Server:** Apache / Docker container exposed on port 80 (or `8080` host mapping)
-* **Keep-Alive Daemon:** Decommissioned / Disabled (conserves Render 750h free tier quota)
 
